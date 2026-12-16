@@ -1,4 +1,5 @@
 
+
 * {
     margin: 0;
     padding: 0;
@@ -6,25 +7,56 @@
 }
 
 :root {
-    --background: #0b100e;
+    --bg: #0b100e;
     --surface: #121a16;
-    --surface-hover: #19251e;
+    --hover: #1b2921;
     --green: #35c98b;
-    --green-dark: #173d2d;
+    --dark-green: #173d2d;
     --text: #f0f5f2;
     --muted: #89978f;
     --border: #26342c;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
 }
 
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    background: var(--green);
+    color: #07140e;
+    border: none;
+    padding: 13px 19px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+button.secondary {
+    background: var(--hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
 .navbar {
-    height: 76px;
+    min-height: 76px;
     padding: 0 8%;
     display: flex;
     align-items: center;
@@ -37,8 +69,10 @@ body {
 }
 
 .logo {
+    color: var(--text);
     font-size: 21px;
     font-weight: 800;
+    text-decoration: none;
     letter-spacing: -1px;
 }
 
@@ -48,27 +82,25 @@ body {
 
 nav {
     display: flex;
-    gap: 32px;
+    gap: 25px;
 }
 
 nav a {
-    text-decoration: none;
     color: var(--muted);
-    font-size: 13px;
-    font-weight: 500;
-    transition: 0.2s;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .2s;
 }
 
-nav a:hover,
-nav a.active {
+nav a:hover {
     color: var(--green);
 }
 
 .profile {
-    background: var(--green-dark);
+    background: var(--dark-green);
     color: var(--green);
     padding: 10px 14px;
-    border-radius: 10px;
+    border-radius: 9px;
     font-size: 12px;
     font-weight: 700;
 }
@@ -76,133 +108,394 @@ nav a.active {
 .container {
     max-width: 1150px;
     margin: auto;
-    padding: 65px 25px;
+    padding: 60px 25px;
 }
 
 .welcome {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 40px;
+    justify-content: space-between;
+    margin-bottom: 38px;
 }
 
 .eyebrow {
     color: var(--green);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 2px;
     margin-bottom: 13px;
 }
 
 h1 {
-    font-size: clamp(32px, 5vw, 46px);
+    font-size: clamp(34px, 5vw, 48px);
     letter-spacing: -2px;
     margin-bottom: 10px;
 }
 
-.subtitle {
-    color: var(--muted);
-    font-size: 14px;
+h2 {
+    font-size: 25px;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
 }
 
-.date {
+h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.subtitle, .date {
     color: var(--muted);
     font-size: 13px;
+    line-height: 1.7;
 }
 
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 17px;
     margin-bottom: 65px;
 }
 
-.card {
+.card, .feature-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 15px;
-    padding: 25px;
-    transition: 0.25s;
+    padding: 24px;
 }
 
-.card:hover {
+.stats .card {
+    transition: .2s;
+}
+
+.stats .card:hover, .feature-card:hover {
     transform: translateY(-4px);
     border-color: var(--green);
 }
 
-.card p {
+.stats p {
     color: var(--muted);
     font-size: 13px;
 }
 
-.card h2 {
+.stats h2 {
     font-size: 32px;
-    margin: 13px 0 7px;
+    margin: 13px 0 6px;
 }
 
-.card span {
+.stats span {
     color: var(--green);
     font-size: 11px;
 }
 
-.section-heading {
-    margin-bottom: 23px;
-}
-
-.section-heading h2 {
-    font-size: 24px;
-    letter-spacing: -0.7px;
+.section {
+    margin-top: 65px;
 }
 
 .features {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 17px;
+    margin-top: 22px;
 }
 
 .feature-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 25px;
-    text-decoration: none;
     color: var(--text);
-    transition: 0.25s;
-}
-
-.feature-card:hover {
-    transform: translateY(-4px);
-    background: var(--surface-hover);
-    border-color: var(--green);
+    text-decoration: none;
+    transition: .2s;
 }
 
 .feature-icon {
-    font-size: 25px;
-    margin-bottom: 18px;
+    font-size: 26px;
+    margin-bottom: 17px;
 }
 
 .feature-card h3 {
-    font-size: 17px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
 }
 
 .feature-card p {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.7;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .feature-card span {
     color: var(--green);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
+}
+
+.builder {
+    margin-top: 23px;
+}
+
+.builder > h3 {
+    margin-bottom: 25px;
+}
+
+.builder label, .add-card input, .add-card textarea {
+    display: block;
+}
+
+.builder label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.day-options, .subject-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0 27px;
+}
+
+.day-options label, .subject-options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--hover);
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--green);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0 27px;
+}
+
+.form-grid label {
+    display: block;
+}
+
+input:not([type="checkbox"]), select, textarea {
+    width: 100%;
+    padding: 13px;
+    background: #0c1410;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--green);
+}
+
+.subject-options {
+    margin-top: 15px;
+}
+
+.builder button {
+    width: 100%;
+}
+
+.timetable-output {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.day-card h3 {
+    color: var(--green);
+    margin-bottom: 17px;
+}
+
+.session {
+    padding: 12px;
+    border-left: 3px solid var(--green);
+    background: var(--hover);
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.session small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.flashcard-area {
+    margin-top: 22px;
+}
+
+.flashcard-top, .progress-heading {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.flashcard {
+    width: 100%;
+    min-height: 190px;
+    background: linear-gradient(135deg, #173d2d, #10251b);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    padding: 30px;
+}
+
+.flashcard strong {
+    font-size: 20px;
+}
+
+.card-hint {
+    font-size: 10px;
+    color: #9ed9b9;
+    letter-spacing: 2px;
+}
+
+.flashcard-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.flashcard-controls button {
+    flex: 1;
+}
+
+.add-card {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    margin-top: 30px;
+}
+
+.add-card input, .add-card textarea {
+    margin-top: 12px;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.add-card button {
+    width: 100%;
+}
+
+.progress-heading {
+    align-items: center;
+}
+
+.progress-heading h3 {
+    color: var(--text);
+}
+
+.progress-heading strong {
+    color: var(--green);
+}
+
+.progress-track {
+    height: 9px;
+    background: var(--hover);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    transition: width .3s;
+}
+
+.add-topic {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 10px;
+    align-items: start;
+}
+
+.add-topic input, .add-topic select {
+    margin: 0;
+}
+
+.topic-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    font-size: 13px;
+}
+
+.topic-item label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.topic-item small {
+    color: var(--muted);
+}
+
+.topic-item.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.delete-topic {
+    background: transparent;
+    color: #e68a8a;
+    padding: 6px;
+}
+
+.timer-card {
+    margin-top: 22px;
+    text-align: center;
+}
+
+#timer-mode {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#timer-display {
+    font-size: clamp(55px, 10vw, 85px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    margin: 20px 0;
+}
+
+.timer-controls, .timer-presets {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
 }
 
 footer {
+    border-top: 1px solid var(--border);
     text-align: center;
     padding: 30px;
-    border-top: 1px solid var(--border);
     color: var(--green);
     font-size: 12px;
     font-weight: 700;
@@ -213,38 +506,49 @@ footer span {
     font-weight: 400;
 }
 
-@media (max-width: 650px) {
+@media(max-width: 700px) {
     .navbar {
-        padding: 0 5%;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
     }
 
     nav {
-        gap: 12px;
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 7px;
+        overflow-x: auto;
     }
 
     nav a {
         font-size: 10px;
-    }
-
-    .profile {
-        display: none;
+        white-space: nowrap;
     }
 
     .container {
         padding: 40px 18px;
     }
 
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
     .welcome {
-        gap: 15px;
         flex-direction: column;
         align-items: flex-start;
+        gap: 15px;
+    }
+
+    .stats, .features, .timetable-output {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .add-topic {
+        grid-template-columns: 1fr;
+    }
+
+    .flashcard-controls {
+        flex-wrap: wrap;
     }
 }
