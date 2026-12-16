@@ -4,102 +4,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Revision HQ</title>
+    <title>Revision HQ | GCSE 2027</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="logo">REVISION<span>HQ.</span></div>
+<header class="navbar">
+    <a href="#" class="logo">REVISION<span>HQ.</span></a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#flashcards">Flashcards</a>
+        <a href="#progress">Progress</a>
+        <a href="#timer">Focus</a>
+    </nav>
+    <div class="profile">Y11</div>
+</header>
 
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#timetable">Timetable</a>
-            <a href="#flashcards">Flashcards</a>
-            <a href="#progress">Progress</a>
-        </nav>
+<main class="container" id="home">
 
-        <div class="profile">Y11</div>
-    </header>
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">YOUR GCSE COMMAND CENTRE</p>
+            <h1>Welcome back.</h1>
+            <p class="subtitle">Small steps. Big results. Let's make today count.</p>
+        </div>
+        <div id="current-date" class="date"></div>
+    </section>
 
-    <main class="container">
+    <section class="stats">
+        <div class="card">
+            <p>Subjects</p>
+            <h2>9</h2>
+            <span>Your GCSE subjects</span>
+        </div>
+        <div class="card">
+            <p>Study sessions</p>
+            <h2 id="session-count">0</h2>
+            <span>Completed sessions</span>
+        </div>
+        <div class="card">
+            <p>Topics completed</p>
+            <h2 id="topic-count">0</h2>
+            <span>Your progress</span>
+        </div>
+    </section>
 
-        <section class="welcome">
-            <div>
-                <p class="eyebrow">YOUR GCSE COMMAND CENTRE</p>
-                <h1>Welcome back.</h1>
-                <p class="subtitle">Ready to make today count?</p>
+    <section class="section">
+        <p class="eyebrow">GET ORGANISED</p>
+        <h2>Your workspace</h2>
+
+        <div class="features">
+            <a href="#timetable" class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Timetable</h3>
+                <p>Generate your own weekly revision plan.</p>
+                <span>Build timetable →</span>
+            </a>
+            <a href="#flashcards" class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Flashcards</h3>
+                <p>Test your memory and learn new things.</p>
+                <span>Study flashcards →</span>
+            </a>
+            <a href="#progress" class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Progress</h3>
+                <p>Keep track of your completed topics.</p>
+                <span>Track progress →</span>
+            </a>
+            <a href="#timer" class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Focus timer</h3>
+                <p>Stay focused with timed study sessions.</p>
+                <span>Start focusing →</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="section" id="timetable">
+        <p class="eyebrow">PLAN YOUR STUDY</p>
+        <h2>Timetable generator</h2>
+        <p class="subtitle">Create a weekly revision schedule in seconds.</p>
+
+        <div class="card builder">
+            <h3>Customise your timetable</h3>
+
+            <label>Available days</label>
+            <div class="day-options">
+                <label><input type="checkbox" value="Monday" checked> Mon</label>
+                <label><input type="checkbox" value="Tuesday" checked> Tue</label>
+                <label><input type="checkbox" value="Wednesday" checked> Wed</label>
+                <label><input type="checkbox" value="Thursday" checked> Thu</label>
+                <label><input type="checkbox" value="Friday" checked> Fri</label>
+                <label><input type="checkbox" value="Saturday"> Sat</label>
+                <label><input type="checkbox" value="Sunday" checked> Sun</label>
             </div>
-            <div class="date" id="current-date"></div>
-        </section>
 
-        <section class="stats">
-            <div class="card">
-                <p>Subjects</p>
-                <h2>9</h2>
-                <span>Your GCSE subjects</span>
-            </div>
-
-            <div class="card">
-                <p>Study time</p>
-                <h2>0 hrs</h2>
-                <span>This week</span>
-            </div>
-
-            <div class="card">
-                <p>Completed topics</p>
-                <h2>0</h2>
-                <span>Keep progressing</span>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="section-heading">
+            <div class="form-grid">
                 <div>
-                    <p class="eyebrow">GET ORGANISED</p>
-                    <h2>Your workspace</h2>
+                    <label for="start-time">Start time</label>
+                    <input type="time" id="start-time" value="16:30">
+                </div>
+                <div>
+                    <label for="end-time">Finish time</label>
+                    <input type="time" id="end-time" value="18:30">
+                </div>
+                <div>
+                    <label for="duration">Session length</label>
+                    <select id="duration">
+                        <option value="30">30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60" selected>60 minutes</option>
+                        <option value="90">90 minutes</option>
+                    </select>
                 </div>
             </div>
 
-            <div class="features">
-                <a href="#timetable" class="feature-card">
-                    <div class="feature-icon">📅</div>
-                    <h3>Timetable</h3>
-                    <p>Create your personalised revision schedule.</p>
-                    <span>Build timetable →</span>
-                </a>
-
-                <a href="#flashcards" class="feature-card">
-                    <div class="feature-icon">🧠</div>
-                    <h3>Flashcards</h3>
-                    <p>Test your knowledge and improve recall.</p>
-                    <span>Start learning →</span>
-                </a>
-
-                <a href="#progress" class="feature-card">
-                    <div class="feature-icon">📈</div>
-                    <h3>Progress</h3>
-                    <p>Keep track of your revision achievements.</p>
-                    <span>View progress →</span>
-                </a>
-
-                <a href="#timer" class="feature-card">
-                    <div class="feature-icon">⏱️</div>
-                    <h3>Focus timer</h3>
-                    <p>Stay focused during study sessions.</p>
-                    <span>Start focusing →</span>
-                </a>
+            <label>Choose your subjects</label>
+            <div class="subject-options">
+                <label><input type="checkbox" value="Maths" checked> Maths</label>
+                <label><input type="checkbox" value="English Language" checked> English Language</label>
+                <label><input type="checkbox" value="English Literature"> English Literature</label>
+                <label><input type="checkbox" value="Biology"> Biology</label>
+                <label><input type="checkbox" value="Chemistry"> Chemistry</label>
+                <label><input type="checkbox" value="Physics"> Physics</label>
+                <label><input type="checkbox" value="Geography"> Geography</label>
+                <label><input type="checkbox" value="Business"> Business</label>
+                <label><input type="checkbox" value="Digital IT"> Digital IT</label>
             </div>
-        </section>
 
-    </main>
+            <button id="generate-timetable">Generate timetable →</button>
+        </div>
 
-    <footer>
-        REVISION HQ. <span>Built for GCSE 2027.</span>
-    </footer>
+        <div id="timetable-output"></div>
+    </section>
 
-    <script src="script.js"></script>
+    <section class="section" id="flashcards">
+        <p class="eyebrow">ACTIVE RECALL</p>
+        <h2>Flashcards</h2>
+        <p class="subtitle">Create your own cards and test what you know.</p>
+
+        <div class="card flashcard-area">
+            <div class="flashcard-top">
+                <span id="card-subject">Your flashcards</span>
+                <span id="card-counter">0 / 0</span>
+            </div>
+
+            <button id="flashcard" class="flashcard">
+                <span class="card-hint">TAP TO REVEAL</span>
+                <strong id="card-question">No cards yet</strong>
+                <span id="card-answer"></span>
+            </button>
+
+            <div class="flashcard-controls">
+                <button class="secondary" id="previous-card">← Previous</button>
+                <button id="flip-card">Reveal answer</button>
+                <button class="secondary" id="next-card">Next →</button>
+            </div>
+
+            <div class="add-card">
+                <h3>Create a flashcard</h3>
+                <input id="new-subject" placeholder="Subject e.g. Biology">
+                <input id="new-question" placeholder="Question">
+                <textarea id="new-answer" placeholder="Answer"></textarea>
+                <button id="add-card">Add flashcard +</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="progress">
+        <p class="eyebrow">KEEP IMPROVING</p>
+        <h2>Progress tracker</h2>
+        <p class="subtitle">Record the topics you've completed.</p>
+
+        <div class="card">
+            <div class="progress-heading">
+                <h3>Your completed topics</h3>
+                <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-track">
+                <div id="progress-bar"></div>
+            </div>
+
+            <div class="add-topic">
+                <input id="topic-name" placeholder="Enter a topic you've revised">
+                <select id="topic-subject">
+                    <option>Maths</option>
+                    <option>English Language</option>
+                    <option>English Literature</option>
+                    <option>Biology</option>
+                    <option>Chemistry</option>
+                    <option>Physics</option>
+                    <option>Geography</option>
+                    <option>Business</option>
+                    <option>Digital IT</option>
+                </select>
+                <button id="add-topic">Add topic +</button>
+            </div>
+
+            <div id="topic-list"></div>
+        </div>
+    </section>
+
+    <section class="section" id="timer">
+        <p class="eyebrow">STAY FOCUSED</p>
+        <h2>Focus timer</h2>
+        <div class="card timer-card">
+            <p id="timer-mode">Focus session</p>
+            <div id="timer-display">25:00</div>
+            <div class="timer-controls">
+                <button id="start-timer">Start</button>
+                <button class="secondary" id="reset-timer">Reset</button>
+            </div>
+            <div class="timer-presets">
+                <button class="secondary preset" data-minutes="25">25 min</button>
+                <button class="secondary preset" data-minutes="45">45 min</button>
+                <button class="secondary preset" data-minutes="60">60 min</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    REVISION HQ. <span>Built for GCSE 2027.</span>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
